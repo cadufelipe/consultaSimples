@@ -1,17 +1,19 @@
 package com.consultaSimples.dto;
 
-import lombok.Getter;
-import lombok.Setter;
+import com.consultaSimples.entity.Lines;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Data;
 
 import java.util.List;
 
-@Getter
-@Setter
+@Data
 public class ApiResponse {
-    private Core core;
+    public Core core;
 
     public static class Core {
-        private List<ItemDTO> items;
+
+        @JsonProperty("lines")
+        private List<Lines> Lines;
 
     }
 }
